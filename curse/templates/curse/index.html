@@ -1,0 +1,63 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Curse F1 2025</title>
+    <link rel="stylesheet" href="{% static 'curse/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Curse F1 - Sezonul 2025</h1>
+    <p>Proiect realizat cu Python si Django</p>
+</header>
+
+<nav>
+    <a href="#acasa">Acasa</a>
+    <a href="#curse">Curse</a>
+    <a href="#despre">Despre</a>
+</nav>
+
+<section id="acasa" class="intro">
+    <h2>Curse Formula 1</h2>
+    <p>Aceasta pagina prezinta cursele de F1 din 2025.</p>
+</section>
+
+<section id="curse">
+    <h2>Lista curselor</h2>
+
+    <form method="get" class="formular-cautare">
+        <input type="text" name="cautare" placeholder="Cauta dupa cursa, tara sau circuit" value="{{ cautare }}">
+        <button type="submit">Cauta</button>
+        <a href="/" class="buton-resetare">Resetare</a>
+    </form>
+
+    {% if curse %}
+        <div class="container-carduri">
+            {% for cursa in curse %}
+                <div class="card">
+                    <h3>{{ cursa.numar }}. {{ cursa.nume }}</h3>
+                    <p><b>Tara:</b> {{ cursa.tara }}</p>
+                    <p><b>Circuit:</b> {{ cursa.circuit }}</p>
+                    <p><b>Data:</b> {{ cursa.data }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="mesaj">Nu a fost gasita nicio cursa.</p>
+    {% endif %}
+</section>
+
+<section id="despre" class="despre">
+    <h2>Despre proiect</h2>
+    <p>Pagina creata de Calin Dan.</p>
+</section>
+
+<footer>
+    <p>Proiect Django - Formula 1</p>
+</footer>
+
+</body>
+</html>
